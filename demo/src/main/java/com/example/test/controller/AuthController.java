@@ -19,19 +19,16 @@ public class AuthController {
         this.userService = userService;
     }
 
-    // REGISTER -> retourne UserResponse (sans mot de passe)
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(@RequestBody @Valid RegisterRequest request) {
         User user = userService.register(
                 request.getUsername(),
                 request.getPassword(),
-                request.getRole(),
-                request.getAge() != null ? request.getAge() : 18
+                request.getRole()
         );
         return ResponseEntity.ok(UserResponse.fromEntity(user));
     }
 
-    // LOGIN -> retourne UserResponse si OK, sinon 401
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody @Valid LoginRequest request) {
         User user = userService.authenticate(request.getUsername(), request.getPassword());

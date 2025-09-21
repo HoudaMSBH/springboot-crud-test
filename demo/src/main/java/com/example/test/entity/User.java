@@ -16,14 +16,9 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    //  relation vers Role
     @ManyToOne
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
-
-    // relation OneToOne avec Student
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private Student student;
 
     public User() {}
 
@@ -45,8 +40,4 @@ public class User {
 
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
-
-    public Student getStudent() { return student; }
-    public void setStudent(Student student) { this.student = student; }
 }
-

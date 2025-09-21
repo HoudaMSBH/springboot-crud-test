@@ -1,0 +1,3 @@
+package com.example.test.service;  import com.example.test.entity.Cheque;
+import com.example.test.repository.ChequeRepository;
+import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional;  @Service public class ChequeService {      private final ChequeRepository chequeRepository;      public ChequeService(ChequeRepository chequeRepository) {         this.chequeRepository = chequeRepository;     }      @Transactional     public boolean deleteById(Long id) {         if (!chequeRepository.existsById(id)) {             return false;         }         chequeRepository.deleteById(id);         return true;     } }
